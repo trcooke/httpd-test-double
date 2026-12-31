@@ -1,16 +1,18 @@
 package com.trcooke.dsl;
 
 import com.trcooke.HttpServerTestDouble;
+import com.trcooke.driver.HttpServerTestDoubleProtocolDriver;
 
 import java.io.IOException;
 
 public class HttpServerDsl {
-    private HttpServerTestDouble server = new HttpServerTestDouble();
-    public void start() throws IOException {
-        server.start();
+    private final HttpServerTestDoubleProtocolDriver driver;
+
+    public HttpServerDsl(HttpServerTestDoubleProtocolDriver driver) {
+        this.driver = driver;
     }
 
-    public void stop() {
-        server.stop();
+    public void start() throws IOException {
+        driver.startHttpServer();
     }
 }
