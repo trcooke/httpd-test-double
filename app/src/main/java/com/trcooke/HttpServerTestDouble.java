@@ -8,18 +8,20 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 
 public class HttpServerTestDouble {
+    private HttpServer server;
     public void start() throws IOException {
-        System.out.println("Starting server...");
-        HttpServer server = HttpServer.create(new InetSocketAddress(8000), 0);
+        server = HttpServer.create(new InetSocketAddress(8000), 0);
         server.createContext("/", new MyFirstHandler());
-
         server.setExecutor(null);
         server.start();
-        System.out.println("Server running...");
     }
 
     public static void main(String[] args) throws IOException {
         new HttpServerTestDouble().start();
+    }
+
+    public void stop() {
+        server.stop(5);
     }
 
     private static class MyFirstHandler implements HttpHandler {

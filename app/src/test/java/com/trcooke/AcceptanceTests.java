@@ -1,5 +1,6 @@
 package com.trcooke;
 
+import com.trcooke.dsl.Dsl;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -9,16 +10,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
 
-class AcceptanceTests {
+class AcceptanceTests extends Dsl {
     @Test void byDefaultRespondsWith404NotFound() {
-        HttpServerTestDouble server = new HttpServerTestDouble();
-        try {
-            server.start();
-        } catch (IOException e) {
-            fail();
-        }
+        // client.queryFor("/")
+        // client.responseIs(404)
         try (HttpClient client = HttpClient.newBuilder()
                 .build()) {
             HttpResponse<String> response = client.send(
