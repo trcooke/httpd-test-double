@@ -19,14 +19,15 @@ public class HttpClientProtocolDriver {
                             .build(),
                     HttpResponse.BodyHandlers.ofString());
         } catch (IOException | InterruptedException e) {
-            fail();
+            fail("Unable to send HTTP request: " + e.getMessage());
         }
     }
 
     public void confirmResponseIs(int expectedResponseStatusCode) {
-        if (response.statusCode() == expectedResponseStatusCode) {
+        int responseStatusCode = response.statusCode();
+        if (responseStatusCode == expectedResponseStatusCode) {
             return;
         }
-        fail();
+        fail("Response code expected: " + expectedResponseStatusCode + ", but got: " + responseStatusCode);
     }
 }
